@@ -1,0 +1,3 @@
+interface:
+  display_name: "TanStack Query Mutations"
+  short_description: "Mutation lifecycle and safe optimistic cache updates"
