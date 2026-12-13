@@ -1,22 +1,37 @@
 ---
 name: commit-and-pr
-description: Check repository commitlint rules and write conforming messages and PR titles. Use only when creating a Git commit or opening a pull request, including a draft PR.
+description: Use when asked to commit, push, open a pull request (including a draft), or babysit an existing PR through CI and review. Not for implementation alone, writing a proposed PR body, or a read-only PR review.
 ---
 
-# Commit and open a pull request
+# Commit and PR workflow
 
-## Find the repository's rules first
+## Choose the stopping point
 
-1. Find the Git root. Look there and where the hook or CI runs for `.commitlintrc*`, `commitlint.config.*`, and a `commitlint` field in `package.json` or `package.yaml`. Check package scripts, the `commit-msg` hook or hook manager, and CI for custom config paths, working directories, and the input each check validates. Confirm an actual configuration or lint invocation if you find a commitlint dependency.
-2. Follow the effective config, including inherited rules, local overrides, and any custom parser. Use the repo's installed tooling to resolve and validate the proposed message when available. Keep hooks enabled. If a config exists but cannot be resolved, follow the rules you can verify and report what remains unverified.
-3. When opening a PR, follow its template and any explicit title or squash-message rules. Identify whether the check validates individual commits, a commit range, the PR title, or the generated squash message.
+- **Commit:** Commit only the requested changes. Stop before pushing unless also requested.
+- **Push:** Push existing commits to the confirmed destination. A push alone does not authorize a new commit, PR or monitoring.
+- **Open a PR:** Only an explicit request to open or create a PR authorizes creation. Commit and push the intended changes as needed. Reuse a matching open PR instead of creating a duplicate.
+- **Babysit or resume a PR:** Identify the existing PR by URL, number or unambiguous branch match. If missing, report that rather than creating one. A babysitting request includes committing and pushing necessary in-scope fixes unless the user limits it to observation.
 
-## Fallback when the repository has no commitlint setup
+For either PR path, start monitoring automatically once the PR exists unless the user opts out (e.g. “don't wait for CI”). A review, status query or request for a draft description is not a publishing request. Merging, enabling auto-merge and marking a draft ready each require separate explicit authorization.
 
-- Keep each commit focused on one related change. Write commit headers and PR titles as `type(scope)!: summary`, with scope and `!` optional. Use `feat` for user-facing features and `fix` for bug fixes. Choose `docs`, `style`, `refactor`, `test`, `chore`, `build`, or `perf` as appropriate for other changes.
-- Start the summary with a lowercase imperative verb, omit trailing punctuation, and aim for a full header or title of 50 characters or fewer. Add a commit body when the change or its motivation needs context. Separate the header, body, and any footers with blank lines and wrap commit body prose at 72 characters.
-- Mark breaking changes with `!` before the colon or a `BREAKING CHANGE: <description>` footer. Explain the impact and any required migration in the commit body or PR description. Add issue references as footers when relevant.
-- Keep the PR focused. Explain what changed, why it matters, and how it was verified. Honor the repo's PR template and put the issue link where the repo expects it.
-- In the handoff to the user, recommend setting up `@commitlint/config-conventional` with these type, case, punctuation, and length conventions, using a `commit-msg` hook and CI. Recommend a PR-title check when titles become squash commit headers. Set it up only when separately requested. [Local setup guide](https://commitlint.js.org/guides/local-setup.html) · [CI guide](https://commitlint.js.org/guides/ci-setup.html)
+## Prepare the requested changes
 
-[Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/#summary) · [Git Commit Best Practices](https://gist.github.com/Aditi3/a7a1ddd1ecef73dab548f7955210cfff)
+Confirm the repository, branch and intended diff. For PRs, verify the base, head branch, remote and existing PRs before publishing. For an existing PR confirm its current head SHA before edits. Preserve unrelated edits, including staged changes; isolate the PR in a separate worktree when needed.
+
+Before committing, run relevant checks, stage only intended paths or hunks and inspect the full staged diff. Keep hooks enabled. Before pushing, verify the outgoing commits and destination.
+
+## Commit messages and PR titles
+
+Check the Git root and hook/CI working directories for `.commitlintrc*`, `commitlint.config.*`, package manifest settings and custom paths in scripts, `commit-msg` hooks and CI. A dependency alone doesn't establish a rule. Resolve inherited rules, overrides and parsers with installed tooling. Validate the actual input: individual commits, commit range, PR title or squash message. Report unresolved rules.
+
+Where the repository has no rules:
+
+- Use `type(scope)!: summary` with optional scope and `!`. Choose `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `build` or `perf` to match the change.
+- Start with a lowercase imperative verb, omit trailing punctuation and aim for a header or title of at most 50 characters. Separate body and footers with blank lines; wrap body prose at 72 characters.
+- Flag breaking changes with `!` or a `BREAKING CHANGE:` footer. Explain impact and migration. Include relevant issue references.
+
+## Publish and follow through
+
+For a new PR, follow the template, link the issue, explain what changed and why, and report actual check results. Honor requested draft status. For a reused PR, preserve its status.
+
+For monitoring, read and follow [Babysit a PR](references/babysit.md). If the user opted out, return the PR link and head SHA without waiting or claiming readiness.
