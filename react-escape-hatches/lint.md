@@ -98,6 +98,20 @@ The Hooks preset already enables both baseline rules; the explicit entries show 
 
 Use `legacy-strict` only after triaging warnings. This format requires an ESLint version that still supports legacy config.
 
+## Unnecessary Effect rules
+
+| Rule | Catches |
+|------|---------|
+| `no-derived-state` | `setState` in Effect to mirror props/state |
+| `no-chain-state-updates` | cascading `setState` chains in Effects |
+| `no-event-handler` | “submit flag” / prop-change as fake events |
+| `no-adjust-state-on-prop-change` | partial state adjust on prop change |
+| `no-reset-all-state-on-prop-change` | full reset → should use `key` |
+| `no-pass-live-state-to-parent` | `onChange(state)` from Effect |
+| `no-pass-data-to-parent` | fetch-then-callback-to-parent via Effect |
+| `no-external-store-subscription` | store subscribe → use `useSyncExternalStore` |
+| `no-initialize-state` | `useEffect(() => setState(...), [])` init |
+
 ## Optional companion rules
 
 | Purpose | Oxlint | ESLint |
