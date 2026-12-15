@@ -1,7 +1,9 @@
 # Whole-subsystem test audit
 
 Use only for an explicitly requested subsystem audit or pruning campaign.
-Apply the evidence and retention requirements in [SKILL.md](SKILL.md).
+Apply the [audit workflow](references/audit.md) to each group. For frontend
+campaigns, inventory component, browser, accessibility, and visual checks across
+the relevant viewports and input methods, including suites outside the feature.
 
 1. Establish the scope, baseline revision, test inventory, CI coverage, and
    existing failures before editing. Treat baseline failures as possible bugs.
