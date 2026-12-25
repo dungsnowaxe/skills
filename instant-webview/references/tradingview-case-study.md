@@ -1,7 +1,6 @@
 # TradingView Android case study — receipts
 
-Source: reverse engineering of `com.tradingview.tradingviewapp` v1.20.86.0 (versionCode 1002565), JADX decompile + emulator instrumentation, Nov 2026. Full session report: `~/dev/re-tradingview/FINDINGS.md`.
-
+Source: reverse engineering of `com.tradingview.tradingviewapp` v1.20.86.0 (versionCode 1002565), JADX decompile + emulator instrumentation, Nov 2026.
 ## Measured behavior (emulator, cold start, empty WebView cache)
 
 - App launch → 1.4 s: `ChartLoadingTracerImpl: chart_loading_trace started` (chart WebView boot begins **behind the sign-up onboarding screen**).
