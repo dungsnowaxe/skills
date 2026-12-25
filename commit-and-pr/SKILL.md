@@ -34,4 +34,6 @@ Where the repository has no rules:
 
 For a new PR, follow the template, explain what changed and why, and report actual check results. Honor requested draft status. Use a closing keyword such as `Closes #12` only when the PR fully resolves the issue; otherwise write `Refs #12` and tell the user the issue will stay open. Closing keywords act only when the PR merges into the default branch. For a visible UI change, include the screenshots or recordings you verified it with. For a reused PR, preserve its status.
 
+When updating an existing PR body, read it with `gh pr view <pr> --json body --jq .body 2>/dev/null`. `gh` prints tips to stderr, and some shells and agent tools merge that into the output. After saving, read the body again and check that it contains only the description.
+
 For monitoring, read and follow [Babysit a PR](references/babysit.md). If the user opted out, return the PR link and head SHA without waiting or claiming readiness.
